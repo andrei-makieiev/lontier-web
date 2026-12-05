@@ -21,7 +21,7 @@ npm start          # serve the production build
 
 | Path | What |
 |---|---|
-| `lib/site.ts` | **All contact details**. Phone and WhatsApp are real; Telegram, Instagram and emails are placeholders marked TODO. |
+| `lib/site.ts` | **All contact details**, the domain, and the data controller named in the Privacy Policy. No email yet (contact by phone and WhatsApp). |
 | `lib/content.ts` | Page copy: the seven services, pillars, steps, Why Us. |
 | `components/Sections.tsx` | Static sections: Hero, The Founder, Philosophy, How It Works, Beyond Borders, Why Us, The House, Quote, Footer. |
 | `components/Services.tsx` | III. What We Do. The accordion (one panel open at a time); "Enquire about X" pre-fills the form. |
@@ -34,8 +34,8 @@ npm start          # serve the production build
 | `app/api/enquiry/route.ts` | Enquiry endpoint: validation, honeypot, delivery to the Telegram bot (optional email copy via Resend). |
 | `scripts/telegram.mjs` | Telegram helpers: `npm run telegram:chat-id` and `npm run telegram:test`. |
 | `app/globals.css` | The approved stylesheet + the v11 design-system rules (at the end). |
-| `app/fonts/` | Self-hosted Marcellus, Jost, Cormorant Garamond (no calls to Google). |
-| `public/images/` | All photography. `next/image` serves AVIF/WebP at the right size. |
+| `app/fonts/` | Self-hosted EB Garamond (400, 500, italic) and Jost (300–500), per the brand guidelines. No calls to Google. |
+| `public/images/` | All photography. `next/image` serves AVIF/WebP at the right size. `founder-miriam.jpg` is Miriam's portrait, shown whole (never crop it); `founder-alt.jpg` is the second shot. |
 
 ## Enquiry delivery (Telegram bot)
 
@@ -74,7 +74,7 @@ to keep a written copy of each enquiry.
 2. On netlify.com: *Add new project → Import from Git →* choose the repo.
    Netlify detects Next.js; keep the defaults and deploy.
 3. *Site configuration → Environment variables*: add the variables above.
-4. *Domain management*: connect `lontier.com` when ready.
+4. *Domain management*: connect `lontier.pt` (and `www.lontier.pt`), then set `NEXT_PUBLIC_SITE_URL=https://lontier.pt`.
 
 **Vercel (made by the Next.js team; the free Hobby plan is for non-commercial use)**
 Good for showing the client a preview link: `npx vercel` from this folder, or
@@ -83,15 +83,18 @@ or Netlify.
 
 ## Before launch
 
-- Telegram, Instagram and email in `lib/site.ts` (marked TODO).
+- Email: none yet, so the site and the Privacy Policy point to phone and WhatsApp. When a mailbox
+  exists, set `office` / `privacy` in `lib/site.ts`: the Office row and the privacy wording come back.
 - Telegram delivery configured (see above) and tested with a real enquiry.
-- Miriam's portrait: replace `public/images/founder-placeholder.jpg` (AI-generated stand-in), same 4:5 crop.
-- Privacy Policy: fill the bracketed placeholders (registered name, NIPC,
-  address, providers, retention periods) and have it reviewed by a Portuguese
-  data-protection lawyer.
-- The client's name artwork: replace the text lockup in `Hero`
-  (`components/Sections.tsx`, comment marks the spot) and the seal "L" in
-  `components/Seal.tsx` once the logo exists. Swap `app/icon.png` for the logo.
+- Privacy Policy: the controller is filled in (Miriam Monteiro, NIF). Still to confirm: hosting
+  and email providers, retention periods. Have it reviewed by a Portuguese data-protection lawyer.
+- Brand guidelines (Délio Fortes, Dec 2026) are applied: EB Garamond for headlines and
+  quotes (italic for quotes and lead lines), Jost for body/UI, caps UI tracked +0.32em,
+  wordmark "Lontier" set plain (no underline under the L, client's choice), slogan in Jost caps 0.26em.
+- Logo files: the wordmark is set in EB Garamond as a stand-in. When the designer sends the
+  SVGs (wordmark and the crown "JL" monogram), replace the `.lk` markup in `Hero`, `Chrome`
+  (nav), `Footer` and the privacy bar, and swap `app/icon.png` / `app/apple-icon.png` for the monogram.
+- Wax seal: off until the designer finalises the new JL seal.
 - Map label: `public/images/beyond-map-gold-no-label.png` is ready if "LISBON"
   should go (one line in `BeyondBorders`).
 - Photos i, iii and iv show third-party brand logos (Chanel, Rolls-Royce,

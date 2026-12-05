@@ -69,7 +69,7 @@ export function Enquiry() {
             </a>
             <a href={c.whatsappHref}>
               <span className="l">WhatsApp</span>
-              <span className="v">Direct line</span>
+              <span className="v">{c.phoneDisplay}</span>
             </a>
             <a href={c.telegramHref}>
               <span className="l">Telegram</span>
@@ -79,10 +79,12 @@ export function Enquiry() {
               <span className="l">Instagram</span>
               <span className="v">{c.instagramHandle}</span>
             </a>
-            <a href={`mailto:${c.office}`}>
-              <span className="l">Office</span>
-              <span className="v">{c.office}</span>
-            </a>
+            {c.office && (
+              <a href={`mailto:${c.office}`}>
+                <span className="l">Office</span>
+                <span className="v">{c.office}</span>
+              </a>
+            )}
           </div>
         </div>
 

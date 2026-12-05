@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CookieConsent } from "@/components/CookieConsent";
-import { Seal } from "@/components/Seal";
-import { site } from "@/lib/site";
+import { controller, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -10,8 +9,10 @@ export const metadata: Metadata = {
 };
 
 /*
- * DRAFT. Bracketed placeholders must be completed with the registered entity's
- * details, and the text reviewed by a Portuguese data protection lawyer, before launch.
+ * DRAFT. The controller is Miriam Monteiro personally (agreed Dec 2026: her
+ * personal details, not a company). Remaining bracketed placeholders (hosting
+ * provider, retention periods) must be confirmed, and the text reviewed by a
+ * Portuguese data protection lawyer, before launch.
  */
 export default function PrivacyPage() {
   const c = site.contact;
@@ -19,9 +20,10 @@ export default function PrivacyPage() {
     <div className="sheet legal">
       <div className="bar">
         <div className="in">
-          <Link href="/" className="brand">
-            <Seal small />
-            {site.name}
+          <Link href="/" className="brand" aria-label={site.name}>
+            <span className="lk">
+              Lontier
+            </span>
           </Link>
           <Link href="/" className="btn btn--line-dark" style={{ minHeight: 44, padding: "0 20px" }}>
             Back to the house
@@ -34,17 +36,17 @@ export default function PrivacyPage() {
         </div>
         <h1>Privacy Policy</h1>
         <p className="lead script">Discretion is the service. This page explains, in plain terms, what we hold and why.</p>
-        <div className="upd">Last updated: September 2026</div>
+        <div className="upd">Last updated: December 2026</div>
         <div className="note">
           <p>
-            Placeholders below are marked in brackets and must be completed with the registered entity&apos;s details before publication. This text is a drafting basis, not legal advice — have it reviewed by a Portuguese data protection lawyer.
+            Placeholders below are marked in brackets and must be confirmed before publication. This text is a drafting basis, not legal advice — have it reviewed by a Portuguese data protection lawyer.
           </p>
         </div>
         <div className="cl">
           <div>
             <h2>1. Who we are</h2>
             <p>
-              {site.name} [registered name, NIPC, registered address, Portugal] is the controller of the personal data described in this policy. For any question about this policy or your rights, write to {c.privacy} or call [phone].
+              {site.name} is operated by {controller.name}, {controller.place} (Portuguese tax number, NIF {controller.nif}). She is the controller of the personal data described in this policy. For any question about this policy or your rights, {c.privacy ? <>write to {c.privacy} or call {c.phoneDisplay}</> : <>call or message us on WhatsApp at {c.phoneDisplay}</>}.
             </p>
           </div>
           <div>
@@ -70,13 +72,13 @@ export default function PrivacyPage() {
           <div>
             <h2>4. Who sees it</h2>
             <p>
-              We work through a selected network of partners — aviation operators, hotels and villas, chauffeur and security companies, yacht brokers, restaurants, relocation and legal advisors. We disclose the minimum each partner needs to fulfil your request, and never for their own marketing. We also use service providers for hosting, email and messaging [name them], who act on our instructions under written agreements. We do not sell personal data.
+              We work through a selected network of partners — aviation operators, hotels and villas, chauffeur and security companies, yacht brokers, restaurants, relocation and legal advisors. We disclose the minimum each partner needs to fulfil your request, and never for their own marketing. We also use service providers who act on our instructions: website hosting [Vercel or Netlify, to confirm]; Telegram, through which enquiries sent with this website&apos;s form reach us; and WhatsApp, when you choose to write to us there. We do not sell personal data.
             </p>
           </div>
           <div>
             <h2>5. Transfers outside the EEA</h2>
             <p>
-              Requests are global, so a partner may sit outside the European Economic Area. Where that happens we rely on an adequacy decision, or on the European Commission&apos;s Standard Contractual Clauses with additional safeguards. A copy of the relevant mechanism is available on request.
+              Requests are global, so a partner may sit outside the European Economic Area. The same can apply to our hosting and messaging providers. Where that happens we rely on an adequacy decision, or on the European Commission&apos;s Standard Contractual Clauses with additional safeguards. A copy of the relevant mechanism is available on request.
             </p>
           </div>
           <div>
@@ -88,7 +90,7 @@ export default function PrivacyPage() {
           <div>
             <h2>7. Your rights</h2>
             <p>
-              You have the right to access your data, to correct it, to erase it, to restrict or object to its processing, to receive it in a portable form, and to withdraw consent. Write to {c.privacy} and we will respond within one month.
+              You have the right to access your data, to correct it, to erase it, to restrict or object to its processing, to receive it in a portable form, and to withdraw consent. {c.privacy ? <>Write to {c.privacy}</> : <>Call or message us on WhatsApp at {c.phoneDisplay}</>} and we will respond within one month.
             </p>
             <p>
               If you believe we have handled your data improperly you may complain to the Comissão Nacional de Proteção de Dados (CNPD), Av. D. Carlos I, 134, 1200-651 Lisboa.
@@ -97,7 +99,7 @@ export default function PrivacyPage() {
           <div>
             <h2>8. Cookies</h2>
             <p>
-              Essential cookies keep the site working and your consent choice remembered; they need no permission. Analytics cookies [name the tool] are set only after you accept them, and you can change your choice at any time by clearing this site&apos;s storage in your browser.
+              Essential cookies keep the site working and your consent choice remembered; they need no permission. Analytics cookies, if we use them, are set only after you accept them, and you can change your choice at any time by clearing this site&apos;s storage in your browser.
             </p>
           </div>
           <div>
@@ -112,7 +114,7 @@ export default function PrivacyPage() {
           </div>
         </div>
         <div className="end">
-          <span>Questions about your data? Write to {c.privacy}.</span>
+          <span>Questions about your data? {c.privacy ? <>Write to {c.privacy}.</> : <>Call or WhatsApp {c.phoneDisplay}.</>}</span>
           <Link href="/" className="btn btn--solid-tobacco">
             Back to the house
           </Link>

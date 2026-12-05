@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
-import { Seal } from "./Seal";
 
 /**
  * Floating UI: top nav, scroll progress line, the "Enquire" pill and the
@@ -111,8 +110,9 @@ export function Chrome() {
     <>
       <nav className={`nav${past ? " is-on" : ""}`} aria-label="Main">
         <a href="#top" className="brand">
-          <Seal small />
-          <span>{site.name}</span>
+          <span className="lk" aria-label={site.name}>
+            Lontier
+          </span>
         </a>
         <div className="links">
           <a href="#services">Services</a>

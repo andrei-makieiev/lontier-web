@@ -154,9 +154,9 @@ export const founder = {
     "Driven by my appreciation for a refined and well-organised lifestyle, I created this service to offer personalised assistance that simplifies everyday life and makes exceptional experiences possible, anywhere in the world.",
     "My philosophy is simple: to treat every client with the same care, dedication and excellence that I value in the way I am treated.",
   ],
-  // PLACEHOLDER portrait (AI-generated stand-in). Replace with Miriam's real photo, same 4:5 crop.
-  image: "/images/founder-placeholder.jpg",
-  alt: "Miriam, founder of Lontier",
+  // Miriam's portrait (studio shoot, 139A4796), shown whole: never crop it. A second shot is at /images/founder-alt.jpg.
+  image: "/images/founder-miriam.jpg",
+  alt: "Miriam Monteiro, founder of Lontier",
 };
 
 export const nn = (i: number) => String(i + 1).padStart(2, "0");

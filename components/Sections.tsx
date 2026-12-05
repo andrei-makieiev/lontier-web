@@ -3,7 +3,6 @@ import Link from "next/link";
 import { founder, pillars, reasons, steps, nn } from "@/lib/content";
 import { site } from "@/lib/site";
 import { Frame } from "./Frame";
-import { Seal } from "./Seal";
 import { Words } from "./Words";
 
 /* Static sections (server components). Copy lives in lib/content.ts and lib/site.ts. */
@@ -20,7 +19,13 @@ export function Hero() {
         {/* Name lockup placeholder. When the client's name artwork arrives, replace the
             two spans with: <Image src="/images/lontier-name.png" alt="Lontier — the art of connection" ... /> */}
         <h1 className="heroName" aria-label={`${site.name} — ${site.tagline}`}>
-          <Words as="span" className="wm" lines={["LONTIER"]} />
+          <span className="wm lk" data-words="">
+            <span className="w-o">
+              <span className="w-i">
+                Lontier
+              </span>
+            </span>
+          </span>
           <span className="tag" data-reveal="">
             {site.tagline}
           </span>
@@ -74,7 +79,7 @@ export function Founder() {
             </div>
           </div>
           <figure>
-            <Frame src={founder.image} alt={founder.alt} sizes="(max-width: 760px) 90vw, 380px" />
+            <Frame kind="portrait" eager src={founder.image} alt={founder.alt} sizes="(max-width: 760px) 90vw, 380px" />
           </figure>
         </div>
         <div className="band" data-reveal="">
@@ -100,12 +105,8 @@ export function Philosophy() {
         <div className="eyebrow" data-reveal="">
           II. &nbsp;Philosophy
         </div>
-        <p className="lead script" data-reveal="">
-          Luxury has changed.
-          <br />
-          Today, true luxury is measured by
-          <br />
-          three things.
+        <p className="lead plain" data-reveal="">
+          Luxury has changed. Today, true luxury is measured by three things.
         </p>
         <div className="pillars">
           {pillars.map((x, i) => (
@@ -259,8 +260,10 @@ export function Footer() {
   return (
     <footer data-pill-hide="">
       <div className="sign">
-        <Seal />
-        <span className="nm">{site.name}</span>
+        <span className="mk" aria-hidden="true" />
+        <span className="nm lk">
+          Lontier
+        </span>
         <span className="pl">{site.place} &nbsp;·&nbsp; By appointment</span>
         <span className="cl script">Discretion is the service.</span>
       </div>
