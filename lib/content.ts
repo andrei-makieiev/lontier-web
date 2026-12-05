@@ -1,5 +1,5 @@
 /**
- * Lontier — page copy. Edit text here; components only handle layout.
+ * Lontier: page copy. Edit text here; components only handle layout.
  */
 
 export type Service = {
@@ -145,7 +145,7 @@ export const reasons = [
   { k: "Global Network", v: "A carefully selected network of premium partners." },
 ];
 
-/** I. The Founder — Miriam's words (client copy, Nov 2026). */
+/** I. The Founder: Miriam's words (client copy, Nov 2026). */
 export const founder = {
   name: "Miriam",
   role: "Founder",
@@ -154,8 +154,8 @@ export const founder = {
     "Driven by my appreciation for a refined and well-organised lifestyle, I created this service to offer personalised assistance that simplifies everyday life and makes exceptional experiences possible, anywhere in the world.",
     "My philosophy is simple: to treat every client with the same care, dedication and excellence that I value in the way I am treated.",
   ],
-  // Miriam's portrait (studio shoot, 139A4796), shown whole: never crop it. A second shot is at /images/founder-alt.jpg.
-  image: "/images/founder-miriam.jpg",
+  // Miriam's chosen portrait (studio shoot 139A4875, retouched), shown whole: never crop it.
+  image: "/images/founder-miriam-seated.jpg",
   alt: "Miriam Monteiro, founder of Lontier",
 };
 

@@ -19,7 +19,7 @@ function whatsappLink(d: { name?: string; channel?: string; message?: string; to
   return `https://wa.me/${site.contact.whatsappNumber}?text=${encodeURIComponent(lines.join("\n\n"))}`;
 }
 
-/** VIII. Enquiry — contact channels and the four-field form (posts to /api/enquiry). */
+/** VIII. Enquiry: contact channels and the four-field form (posts to /api/enquiry). */
 export function Enquiry() {
   const { topic, setTopic } = useEnquiry();
   const [status, setStatus] = useState<Status>("idle");

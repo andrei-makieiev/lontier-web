@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { founder, pillars, reasons, steps, nn } from "@/lib/content";
-import { site } from "@/lib/site";
+import { site, controller } from "@/lib/site";
 import { Frame } from "./Frame";
 import { Words } from "./Words";
 
@@ -11,25 +11,26 @@ export function Hero() {
   return (
     <section id="top">
       <div className="stage">
-        <div className="heroGround" />
-        <div className="heroLine heroTop" data-reveal="">
-          <span>More than concierge. A private office for your lifestyle.</span>
-          <span className="r" />
+        {/* Double-line framing from the brand guidelines: outer 2px, inner 1px, Antique Gold. */}
+        <div className="cover-frame" aria-hidden="true">
+          {["tl", "tr", "bl", "br"].map((c) => (
+            <img key={c} className={`fil ${c}`} src="/brand/filigree-corner.png" alt="" width={258} height={258} />
+          ))}
         </div>
-        {/* Name lockup placeholder. When the client's name artwork arrives, replace the
-            two spans with: <Image src="/images/lontier-name.png" alt="Lontier — the art of connection" ... /> */}
-        <h1 className="heroName" aria-label={`${site.name} — ${site.tagline}`}>
-          <span className="wm lk" data-words="">
-            <span className="w-o">
-              <span className="w-i">
-                Lontier
-              </span>
-            </span>
+        <div className="heroLine heroTop" data-reveal="">
+          <span className="hl">More than concierge.</span>
+          <span className="r" aria-hidden="true" />
+          <span className="it">A private office for your lifestyle.</span>
+        </div>
+        {/* Cover lockup: crown monogram centred above the wordmark, slogan beneath. */}
+        <h1 className="heroName">
+          <span className="sr-only">
+            {`${site.name}: ${site.descriptor} in ${site.place}. ${site.tagline}.`}
           </span>
-          <span className="tag" data-reveal="">
+          <img className="lockup" src="/brand/lontier-stacked.svg" alt="" width={878} height={731} data-reveal="" />
+          <span className="tag" data-reveal="" aria-hidden="true">
             {site.tagline}
           </span>
-          <span className="rule" data-reveal="" />
         </h1>
         <div className="heroCta">
           <div className="sub" data-reveal="">
@@ -52,7 +53,7 @@ export function Hero() {
   );
 }
 
-/** I. The Founder — Miriam, in her own words. */
+/** I. The Founder: Miriam, in her own words. */
 export function Founder() {
   return (
     <section className="position founder on-bone" id="founder">
@@ -82,16 +83,17 @@ export function Founder() {
             <Frame kind="portrait" eager src={founder.image} alt={founder.alt} sizes="(max-width: 760px) 90vw, 380px" />
           </figure>
         </div>
-        <div className="band" data-reveal="">
-          <div className="st display">
-            <span>
-              More than concierge.
-              <br />A private office for your lifestyle.
-            </span>
+        <div className="band dossier" data-reveal="">
+          <div className="in">
+            <div className="st">
+              <span className="eb">By appointment</span>
+              <span className="ln">A private office for your lifestyle.</span>
+            </div>
+            <a href="#enquiry" className="btn btn--solid-tobacco" data-pill-hide="">
+              Speak to us <span className="arr">→</span>
+            </a>
+            <img className="seal" src="/brand/lontier-seal.webp" alt="" width={240} height={240} loading="lazy" />
           </div>
-          <a href="#enquiry" className="btn btn--solid-tobacco" data-pill-hide="">
-            Speak to us <span className="arr">→</span>
-          </a>
         </div>
       </div>
     </section>
@@ -102,7 +104,7 @@ export function Philosophy() {
   return (
     <section className="philosophy on-bone">
       <div className="wrap">
-        <div className="eyebrow" data-reveal="">
+        <div className="eyebrow" role="heading" aria-level={2} data-reveal="">
           II. &nbsp;Philosophy
         </div>
         <p className="lead plain" data-reveal="">
@@ -127,7 +129,7 @@ export function HowItWorks() {
     <section id="how" className="how on-bone">
       <div className="wrap">
         <div className="hd">
-          <div className="eyebrow" data-reveal="">
+          <div className="eyebrow" role="heading" aria-level={2} data-reveal="">
             IV. &nbsp;How It Works
           </div>
           <div className="script" data-reveal="">
@@ -197,7 +199,7 @@ export function WhyUs() {
   return (
     <section className="why on-dark">
       <div className="wrap">
-        <div className="eyebrow" data-reveal="">
+        <div className="eyebrow" role="heading" aria-level={2} data-reveal="">
           VI. &nbsp;Why Us
         </div>
         <div className="list">
@@ -228,7 +230,7 @@ export function House() {
             <br />
             We do not own the assets. We hold the relationships and we answer for them personally.
           </p>
-          <p data-reveal="">The house does not publish its client list and it does not publish its team. Both by design.</p>
+          <p data-reveal="">The house does not publish its client list. By design.</p>
           <div className="sig script" data-reveal="">
             The Founder
           </div>
@@ -243,27 +245,44 @@ export function Quote() {
   return (
     <section className="quote on-bone">
       <div className="wrap">
-        <div className="mark" aria-hidden="true" data-reveal="">
-          “
-        </div>
-        <Words as="blockquote" className="" lines={["Time is the most valuable thing a human being can spend."]} />
-        <div className="by" data-reveal="">
-          Diogenes
-        </div>
-        <div className="r" data-reveal="" />
+        {/* Guidelines, Typography examples (stone card): monogram, gold quote mark, EB Garamond
+            italic quote in Deep Burgundy, attribution in Jost caps, short gold rule. */}
+        <figure className="card">
+          <img className="mono" src="/brand/lontier-monogram-burgundy.svg" alt="" width={2076} height={1516} data-reveal="" />
+          <div className="mark" aria-hidden="true" data-reveal="">
+            {"\u201c"}
+          </div>
+          <Words as="blockquote" className="" lines={["\u201cTime is the most valuable thing a human being can spend.\u201d"]} />
+          <figcaption className="by" data-reveal="">
+            Diogenes
+          </figcaption>
+          <div className="r" data-reveal="" />
+        </figure>
       </div>
     </section>
   );
 }
 
 export function Footer() {
+  const c = site.contact;
   return (
     <footer data-pill-hide="">
+      {/* Sign-off card from the guidelines (stone card, gold hairline, wax seal 88px). No email by design. */}
+      <div className="signoff">
+        <div className="in">
+          <img className="seal" src="/brand/lontier-seal.webp" alt="Lontier gold wax seal" width={240} height={240} loading="lazy" />
+          <span className="r" aria-hidden="true" />
+          <span className="who">{controller.name}</span>
+          <span className="role">Founder &nbsp;·&nbsp; {site.name}</span>
+          <span className="ct">
+            <a href={c.phoneHref}>{c.phoneDisplay}</a> · {site.place}
+          </span>
+          <span className="ct">{site.url.replace(/^https?:\/\//, "")}</span>
+        </div>
+      </div>
+      <img className="divider" src="/brand/filigree-divider.png" alt="" width={665} height={92} loading="lazy" />
       <div className="sign">
-        <span className="mk" aria-hidden="true" />
-        <span className="nm lk">
-          Lontier
-        </span>
+        <img className="lockup" src="/brand/lontier-stacked.svg" alt={site.name} width={878} height={731} />
         <span className="pl">{site.place} &nbsp;·&nbsp; By appointment</span>
         <span className="cl script">Discretion is the service.</span>
       </div>

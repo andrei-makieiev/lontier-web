@@ -1,5 +1,5 @@
 /**
- * Lontier — site configuration.
+ * Lontier: site configuration.
  * Every contact detail on the site comes from here.
  * Phone, WhatsApp, Telegram, Instagram and the domain are confirmed.
  * No email yet (Dec 2026): the site asks people to call or WhatsApp. When a mailbox

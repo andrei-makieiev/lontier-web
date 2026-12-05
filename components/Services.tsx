@@ -7,7 +7,7 @@ import { useEnquiry } from "./EnquiryContext";
 import { Frame } from "./Frame";
 import { Words } from "./Words";
 
-/** III. What We Do — seven rows; the whole row opens a panel; one panel open at a time. */
+/** III. What We Do: seven rows; the whole row opens a panel; one panel open at a time. */
 export function Services() {
   const [open, setOpen] = useState<string | null>(null);
   const { setTopic } = useEnquiry();

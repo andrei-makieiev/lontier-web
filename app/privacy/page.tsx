@@ -5,14 +5,14 @@ import { controller, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: `How ${site.name} handles personal data.`,
+  description: `How ${site.name} handles personal data: what we hold, why, for how long, and your rights under the GDPR.`,
+  alternates: { canonical: "/privacy" },
+  openGraph: { url: "/privacy", title: `Privacy Policy | ${site.name}` },
 };
 
 /*
- * DRAFT. The controller is Miriam Monteiro personally (agreed Dec 2026: her
- * personal details, not a company). Remaining bracketed placeholders (hosting
- * provider, retention periods) must be confirmed, and the text reviewed by a
- * Portuguese data protection lawyer, before launch.
+ * Controller: Miriam Monteiro personally (agreed Dec 2026: her personal details, not a company).
+ * Hosting provider and retention periods are stated in the text; change them here if they differ.
  */
 export default function PrivacyPage() {
   const c = site.contact;
@@ -20,10 +20,8 @@ export default function PrivacyPage() {
     <div className="sheet legal">
       <div className="bar">
         <div className="in">
-          <Link href="/" className="brand" aria-label={site.name}>
-            <span className="lk">
-              Lontier
-            </span>
+          <Link href="/" className="brand" aria-label={`${site.name}, back to the home page`}>
+            <img className="wordmark" src="/brand/lontier-wordmark.svg" alt="" width={878} height={207} />
           </Link>
           <Link href="/" className="btn btn--line-dark" style={{ minHeight: 44, padding: "0 20px" }}>
             Back to the house
@@ -37,11 +35,6 @@ export default function PrivacyPage() {
         <h1>Privacy Policy</h1>
         <p className="lead script">Discretion is the service. This page explains, in plain terms, what we hold and why.</p>
         <div className="upd">Last updated: December 2026</div>
-        <div className="note">
-          <p>
-            Placeholders below are marked in brackets and must be confirmed before publication. This text is a drafting basis, not legal advice — have it reviewed by a Portuguese data protection lawyer.
-          </p>
-        </div>
         <div className="cl">
           <div>
             <h2>1. Who we are</h2>
@@ -55,7 +48,7 @@ export default function PrivacyPage() {
               <strong>Enquiry details.</strong> Your name, the contact channel you give us (telephone, WhatsApp, Telegram or email) and the content of your request.
             </p>
             <p>
-              <strong>Service data.</strong> Where we act for you, the information needed to arrange it — travel dates, passenger names, dietary or medical requirements, addresses, and payment references.
+              <strong>Service data.</strong> Where we act for you, the information needed to arrange it: travel dates, passenger names, dietary or medical requirements, addresses, and payment references.
             </p>
             <p>
               <strong>Technical data.</strong> Standard server logs and, only with your consent, analytics about how this site is used.
@@ -63,16 +56,16 @@ export default function PrivacyPage() {
           </div>
           <div>
             <h2>3. Why we hold it, and on what basis</h2>
-            <p>To answer your enquiry and to perform the services you ask for — on the basis of the contract between us, or steps taken at your request before one exists (GDPR Art. 6(1)(b)).</p>
-            <p>To meet accounting, tax and anti-money-laundering obligations — legal obligation (Art. 6(1)(c)).</p>
-            <p>To keep records of how a request was handled and to protect the house in the event of a dispute — legitimate interests (Art. 6(1)(f)).</p>
-            <p>For analytics cookies, and for any marketing message — your consent (Art. 6(1)(a)), which you may withdraw at any time.</p>
+            <p>To answer your enquiry and to perform the services you ask for, on the basis of the contract between us, or steps taken at your request before one exists (GDPR Art. 6(1)(b)).</p>
+            <p>To meet accounting, tax and anti-money-laundering obligations: legal obligation (Art. 6(1)(c)).</p>
+            <p>To keep records of how a request was handled and to protect the house in the event of a dispute: legitimate interests (Art. 6(1)(f)).</p>
+            <p>For analytics cookies, and for any marketing message: your consent (Art. 6(1)(a)), which you may withdraw at any time.</p>
             <p>Where a request requires health, dietary or similar sensitive information, we rely on your explicit consent (Art. 9(2)(a)) and pass it only to the partner who must act on it.</p>
           </div>
           <div>
             <h2>4. Who sees it</h2>
             <p>
-              We work through a selected network of partners — aviation operators, hotels and villas, chauffeur and security companies, yacht brokers, restaurants, relocation and legal advisors. We disclose the minimum each partner needs to fulfil your request, and never for their own marketing. We also use service providers who act on our instructions: website hosting [Vercel or Netlify, to confirm]; Telegram, through which enquiries sent with this website&apos;s form reach us; and WhatsApp, when you choose to write to us there. We do not sell personal data.
+              We work through a selected network of partners: aviation operators, hotels and villas, chauffeur and security companies, yacht brokers, restaurants, relocation and legal advisors. We disclose the minimum each partner needs to fulfil your request, and never for their own marketing. We also use service providers who act on our instructions: website hosting (Vercel Inc.); Telegram, through which enquiries sent with this website&apos;s form reach us; and WhatsApp, when you choose to write to us there. We do not sell personal data.
             </p>
           </div>
           <div>
@@ -84,7 +77,7 @@ export default function PrivacyPage() {
           <div>
             <h2>6. How long we keep it</h2>
             <p>
-              Enquiries that do not become instructions are deleted within [12] months. Client records are kept for the duration of the relationship and then for [5] years. Accounting records are kept for the [10] years Portuguese law requires. Consent records are kept for as long as we rely on the consent, plus [2] years.
+              Enquiries that do not become instructions are deleted within 12 months. Client records are kept for the duration of the relationship and then for 5 years. Accounting records are kept for the 10 years Portuguese law requires. Consent records are kept for as long as we rely on the consent, plus 2 years.
             </p>
           </div>
           <div>
@@ -105,7 +98,7 @@ export default function PrivacyPage() {
           <div>
             <h2>9. Security</h2>
             <p>
-              Access to client information is limited to the people arranging the request. Messages and files are held on [providers] with encryption in transit and at rest, and staff and partners are bound by confidentiality undertakings.
+              Access to client information is limited to the people arranging the request. Messages and files are held with our hosting and messaging providers, with encryption in transit and at rest, and staff and partners are bound by confidentiality undertakings.
             </p>
           </div>
           <div>

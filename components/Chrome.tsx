@@ -110,9 +110,7 @@ export function Chrome() {
     <>
       <nav className={`nav${past ? " is-on" : ""}`} aria-label="Main">
         <a href="#top" className="brand">
-          <span className="lk" aria-label={site.name}>
-            Lontier
-          </span>
+          <img className="wordmark" src="/brand/lontier-wordmark.svg" alt={site.name} width={878} height={207} />
         </a>
         <div className="links">
           <a href="#services">Services</a>
@@ -146,7 +144,7 @@ export function Chrome() {
           <button
             type="button"
             className={`bell${ringing ? " ringing" : ""}`}
-            aria-label="Ring the bell — WhatsApp, Telegram or telephone"
+            aria-label="Ring the bell: WhatsApp, Telegram or telephone"
             aria-expanded={open}
             onClick={(e) => {
               e.stopPropagation();

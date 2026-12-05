@@ -1,4 +1,4 @@
-# Lontier — website (Next.js)
+# Lontier: website (Next.js)
 
 Luxury Lifestyle & Executive Concierge · *The art of connection*
 
@@ -39,6 +39,8 @@ npm start          # serve the production build
 
 ## Enquiry delivery (Telegram bot)
 
+Developer handover with the API contract, test commands and open decisions: `docs/ENQUIRY-TELEGRAM.md`.
+
 Every enquiry is posted by a Telegram bot to a chat you choose: your own chat
 with the bot, or a private group (so several people can follow enquiries).
 When the visitor leaves a phone number, the message has a **Reply on WhatsApp**
@@ -64,7 +66,7 @@ delivery ever fails, the error offers the same WhatsApp link, so no enquiry is l
 Keep the token secret. It lives only in the hosting settings, never in the code.
 If it leaks, use `/revoke` in @BotFather and update the variable.
 
-**Email (optional)** — also set `RESEND_API_KEY`, `ENQUIRY_TO`, `ENQUIRY_FROM`
+**Email (optional)**: also set `RESEND_API_KEY`, `ENQUIRY_TO`, `ENQUIRY_FROM`
 to keep a written copy of each enquiry.
 
 ## Deploy (free)
@@ -86,15 +88,37 @@ or Netlify.
 - Email: none yet, so the site and the Privacy Policy point to phone and WhatsApp. When a mailbox
   exists, set `office` / `privacy` in `lib/site.ts`: the Office row and the privacy wording come back.
 - Telegram delivery configured (see above) and tested with a real enquiry.
-- Privacy Policy: the controller is filled in (Miriam Monteiro, NIF). Still to confirm: hosting
-  and email providers, retention periods. Have it reviewed by a Portuguese data-protection lawyer.
-- Brand guidelines (Délio Fortes, Dec 2026) are applied: EB Garamond for headlines and
-  quotes (italic for quotes and lead lines), Jost for body/UI, caps UI tracked +0.32em,
-  wordmark "Lontier" set plain (no underline under the L, client's choice), slogan in Jost caps 0.26em.
-- Logo files: the wordmark is set in EB Garamond as a stand-in. When the designer sends the
-  SVGs (wordmark and the crown "JL" monogram), replace the `.lk` markup in `Hero`, `Chrome`
-  (nav), `Footer` and the privacy bar, and swap `app/icon.png` / `app/apple-icon.png` for the monogram.
-- Wax seal: off until the designer finalises the new JL seal.
+- Privacy Policy: controller filled in (Miriam Monteiro, NIF). Hosting is stated as Vercel Inc. and
+  retention as 12 months (enquiries), 5 years after the relationship (clients), 10 years (accounting),
+  2 years after consent ends. Change them in `app/privacy/page.tsx` if any of these differ.
+- Brand guidelines v2 (Délio Fortes, Dec 2026) are applied 1:1:
+  - Logo: vectors traced from the guidelines in `public/brand/` (stacked lockup, crown "JL" monogram,
+    wordmark, all Antique Gold). Hero = cover lockup with the slogan inside a double-line frame
+    (outer 2px, inner 1px); nav and privacy bar = wordmark (no underline); footer = stacked lockup.
+    If Délio sends master SVGs, drop them over the files in `public/brand/` with the same names.
+  - Favicon, app icons, manifest icons and the social preview image come from the monogram
+    (`app/favicon.ico`, `app/icon.png`, `app/apple-icon.png`, `app/opengraph-image.png`).
+    Regenerate them with `scripts`-style Python if the logo changes.
+  - Colours: three approved surfaces (Warm Stone, Deep Burgundy, Midnight Navy). Champagne for display
+    and body on the dark surfaces, Antique Gold for hairlines, CTAs, numerals and quoted house lines,
+    Midnight Navy as body ink on stone, Dark Gold for CTA hover. Olive Moss is off-UI.
+  - Type: EB Garamond 400 for headlines (upright; display -0.05em, section headlines -0.02em, sub-headers 0),
+    EB Garamond italic (400/500) only for quotes and house lines, Jost 400 for body and UI,
+    caps UI +0.32em, slogan 0.26em.
+  - Cover composition in the hero: headline, short gold rule, italic house line, double-line frame.
+    Quote section follows the stone example card (monogram, gold quote mark, italic quote, caps attribution).
+  - Picture frames (Assets slides): 01 offset double frame with corner marks on Miriam's portrait,
+    02 arch with Warm Stone border on The House, 03 thin gold frame on the service panel photos.
+    04 (detail rectangle) is not used.
+  - Gold wax seal: web sign-off at 88px in the footer card and on the statement card under the portrait
+    (`public/brand/lontier-seal.webp`). Gold filigree corners in the hero frame and the botanical divider
+    in the footer (`public/brand/filigree-*.png`). All three were cut out of the guidelines slides;
+    replace them with Délio's master files under the same names when available.
+  - Every colour in `app/globals.css` is one of the eight palette colours (or a tint of one).
+  - The wordmark in the nav is the plain one (client rejected the underlined "L").
+- SEO: title template, description, keywords, canonical, Open Graph and Twitter cards, robots,
+  sitemap, web manifest and schema.org JSON-LD (Organization, ProfessionalService, Person, WebSite,
+  no email) live in `app/layout.tsx`. Set `NEXT_PUBLIC_SITE_URL` if the domain is not lontier.pt.
 - Map label: `public/images/beyond-map-gold-no-label.png` is ready if "LISBON"
   should go (one line in `BeyondBorders`).
 - Photos i, iii and iv show third-party brand logos (Chanel, Rolls-Royce,
