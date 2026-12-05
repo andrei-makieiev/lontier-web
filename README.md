@@ -93,8 +93,9 @@ or Netlify.
   2 years after consent ends. Change them in `app/privacy/page.tsx` if any of these differ.
 - Brand guidelines v2 (Délio Fortes, Dec 2026) are applied 1:1:
   - Logo: vectors traced from the guidelines in `public/brand/` (stacked lockup, crown "JL" monogram,
-    wordmark, all Antique Gold). Hero = cover lockup with the slogan inside a double-line frame
-    (outer 2px, inner 1px); nav and privacy bar = wordmark (no underline); footer = stacked lockup.
+    wordmark, all Antique Gold). Hero = the wordmark exactly as on guidelines slide 7 (underlined initial,
+    `lontier-wordmark-underlined.svg`) with the logo mark top left; nav = mark + wordmark (no underline);
+    privacy bar = wordmark; footer = stacked lockup.
     If Délio sends master SVGs, drop them over the files in `public/brand/` with the same names.
   - Favicon, app icons, manifest icons and the social preview image come from the monogram
     (`app/favicon.ico`, `app/icon.png`, `app/apple-icon.png`, `app/opengraph-image.png`).
@@ -107,12 +108,18 @@ or Netlify.
     caps UI +0.32em, slogan 0.26em.
   - Cover composition in the hero: headline, short gold rule, italic house line, double-line frame.
     Quote section follows the stone example card (monogram, gold quote mark, italic quote, caps attribution).
+  - Client feedback after go-live (Miriam, 5 Dec 2026): no frame or ornaments in the hero, the logo mark
+    top left (hero and nav), and a footer with only the logo and the name. The hero shows the wordmark
+    logo artwork (not typed text), the slogan, one house line and two buttons, on a Midnight Navy ground
+    with a Deep Burgundy glow (both palette colours).
+  - Hero scroll animation: the hero is pinned for 85vh of scroll while the Deep Burgundy glow spreads over
+    the whole screen, the logo fades, and the sticky nav takes over. Driven by the CSS variable `--hp`
+    set in `components/Chrome.tsx`; styles are at the end of `app/globals.css`. Off for reduced-motion users.
   - Picture frames (Assets slides): 01 offset double frame with corner marks on Miriam's portrait,
     02 arch with Warm Stone border on The House, 03 thin gold frame on the service panel photos.
     04 (detail rectangle) is not used.
-  - Gold wax seal: web sign-off at 88px in the footer card and on the statement card under the portrait
-    (`public/brand/lontier-seal.webp`). Gold filigree corners in the hero frame and the botanical divider
-    in the footer (`public/brand/filigree-*.png`). All three were cut out of the guidelines slides;
+  - Gold wax seal: on the statement card under the portrait
+    (`public/brand/lontier-seal.webp`). The filigree files (`public/brand/filigree-*.png`) are kept but not used on the page. All three were cut out of the guidelines slides;
     replace them with Délio's master files under the same names when available.
   - Every colour in `app/globals.css` is one of the eight palette colours (or a tint of one).
   - The wordmark in the nav is the plain one (client rejected the underlined "L").

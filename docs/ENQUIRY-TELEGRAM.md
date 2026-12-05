@@ -10,7 +10,7 @@ environment variables and testing. Nothing in the UI needs to change.
 | Form UI, states (idle, sending, sent, error), WhatsApp fallback | `components/Enquiry.tsx` | Posts JSON to `/api/enquiry`. |
 | Payload contract and validation | `lib/enquiry.ts` | `EnquiryPayload`, `parseEnquiry()`, field limits. |
 | Telegram delivery and message layout | `lib/telegram.ts` | `sendTelegram()`, `telegramMessage()`. |
-| API route | `app/api/enquiry/route.ts` | POST delivers, GET is a health check. Honeypot, rate limit, optional email copy. |
+| API route | `app/api/enquiry/route.ts` | The developer's version (taken from his build, Dec 2026): POST validates and delivers. Honeypot, optional email copy. |
 | CLI helpers | `scripts/telegram.mjs` | `npm run telegram:chat-id`, `npm run telegram:test`. |
 | Env template | `.env.example` | Copy to `.env.local`. |
 
@@ -27,6 +27,15 @@ environment variables and testing. Nothing in the UI needs to change.
 5. `npm run dev`, submit the form on `http://localhost:3000/#enquiry`, check Telegram.
 6. Set the same two variables in the hosting dashboard (Vercel: Project, Settings, Environment Variables)
    and redeploy.
+
+## Bot branding
+
+Images are in `docs/telegram-bot/`:
+
+- `lontier-bot-avatar.png` (1024 x 1024): profile photo. In @BotFather send `/setuserpic`, choose the bot, upload it as a photo.
+- `lontier-bot-description-640x360.png`: picture shown in the empty chat before Start. In @BotFather: `/mybots`, the bot, Edit Bot, Edit Description Picture.
+
+Suggested texts: name "Lontier Enquiries"; about "Website enquiries for Lontier, lontier.pt".
 
 ## API contract
 
@@ -52,11 +61,7 @@ Responses
 | 200 | `{ "ok": true, "delivered": ["telegram"] }` | Delivered. `delivered: []` means demo mode (nothing configured, logged only). |
 | 400 | `{ "error": "Invalid request." }` | Body is not JSON |
 | 422 | `{ "error": "..." }` | Missing field or consent not given |
-| 429 | `{ "error": "..." }` | More than 5 enquiries in 10 minutes from one IP (only behind the hosting proxy; skipped locally) |
 | 502 | `{ "error": "We could not send your enquiry just now." }` | Every configured channel failed (see server log) |
-
-`GET /api/enquiry` returns `{ "ok": true, "channels": { "telegram": true, "email": false } }`.
-Use it after deployment to confirm the variables are picked up. It never exposes secrets.
 
 Quick test from a terminal:
 
@@ -85,8 +90,8 @@ Change the layout in `telegramMessage()` in `lib/telegram.ts`.
 ## Left for the developer to decide
 
 - [ ] Create the bot and set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in production.
-- [ ] Rate limiting is in memory (per server instance). On serverless hosting, move it to a shared
-      store such as Upstash if strict limits matter. See the `TODO(dev)` in the route.
+- [ ] There is no rate limiting in the route. Add it (for example Upstash) if floods become a problem.
+      `lib/enquiry.ts` and `lib/telegram.ts` hold a modular version of the same logic if you prefer it.
 - [ ] Optional: add a CAPTCHA (for example Cloudflare Turnstile) if spam gets past the honeypot.
 - [ ] Optional: keep a copy of each enquiry (database, Google Sheet or the Resend email channel
       once Lontier has a mailbox: `RESEND_API_KEY`, `ENQUIRY_TO`, `ENQUIRY_FROM`).

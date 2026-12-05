@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { founder, pillars, reasons, steps, nn } from "@/lib/content";
-import { site, controller } from "@/lib/site";
+import { site } from "@/lib/site";
 import { Frame } from "./Frame";
 import { Words } from "./Words";
 
@@ -11,31 +11,21 @@ export function Hero() {
   return (
     <section id="top">
       <div className="stage">
-        {/* Double-line framing from the brand guidelines: outer 2px, inner 1px, Antique Gold. */}
-        <div className="cover-frame" aria-hidden="true">
-          {["tl", "tr", "bl", "br"].map((c) => (
-            <img key={c} className={`fil ${c}`} src="/brand/filigree-corner.png" alt="" width={258} height={258} />
-          ))}
-        </div>
-        <div className="heroLine heroTop" data-reveal="">
-          <span className="hl">More than concierge.</span>
-          <span className="r" aria-hidden="true" />
-          <span className="it">A private office for your lifestyle.</span>
-        </div>
-        {/* Cover lockup: crown monogram centred above the wordmark, slogan beneath. */}
+        {/* Hero (Dec 2026, client + brand book): Midnight Navy ground with a Deep Burgundy glow (both palette
+            colours), the wordmark logo, the slogan, one house line and two buttons. No frame. Logo mark top left. */}
+        <div className="heroGround" aria-hidden="true" />
+        <a className="heroMark" href="#top" aria-label={site.name}>
+          <img src="/brand/lontier-monogram.svg" alt="" width={2076} height={1516} />
+        </a>
         <h1 className="heroName">
-          <span className="sr-only">
-            {`${site.name}: ${site.descriptor} in ${site.place}. ${site.tagline}.`}
-          </span>
-          <img className="lockup" src="/brand/lontier-stacked.svg" alt="" width={878} height={731} data-reveal="" />
-          <span className="tag" data-reveal="" aria-hidden="true">
+          {/* The wordmark exactly as on slide 7 of the brand guidelines (underlined initial), traced from the slide. */}
+          <img className="wmark" src="/brand/lontier-wordmark-underlined.svg" alt="" width={4506} height={1181} data-reveal="" />
+          <span className="sr-only">{`${site.name}: ${site.descriptor} in ${site.place}.`}</span>
+          <span className="tag" data-reveal="">
             {site.tagline}
           </span>
         </h1>
         <div className="heroCta">
-          <div className="sub" data-reveal="">
-            {site.descriptor}
-          </div>
           <div className="slogan script" data-reveal="">
             You need someone who makes things happen.
           </div>
@@ -264,27 +254,11 @@ export function Quote() {
 }
 
 export function Footer() {
-  const c = site.contact;
   return (
     <footer data-pill-hide="">
-      {/* Sign-off card from the guidelines (stone card, gold hairline, wax seal 88px). No email by design. */}
-      <div className="signoff">
-        <div className="in">
-          <img className="seal" src="/brand/lontier-seal.webp" alt="Lontier gold wax seal" width={240} height={240} loading="lazy" />
-          <span className="r" aria-hidden="true" />
-          <span className="who">{controller.name}</span>
-          <span className="role">Founder &nbsp;·&nbsp; {site.name}</span>
-          <span className="ct">
-            <a href={c.phoneHref}>{c.phoneDisplay}</a> · {site.place}
-          </span>
-          <span className="ct">{site.url.replace(/^https?:\/\//, "")}</span>
-        </div>
-      </div>
-      <img className="divider" src="/brand/filigree-divider.png" alt="" width={665} height={92} loading="lazy" />
+      {/* Client feedback (5 Dec 2026): the end shows only the logo and the name. */}
       <div className="sign">
         <img className="lockup" src="/brand/lontier-stacked.svg" alt={site.name} width={878} height={731} />
-        <span className="pl">{site.place} &nbsp;·&nbsp; By appointment</span>
-        <span className="cl script">Discretion is the service.</span>
       </div>
       <div className="base">
         <span>{site.descriptor}</span>

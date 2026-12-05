@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 /**
  * Floating UI: top nav, scroll progress line, the "Enquire" pill and the
  * "Ring the bell" contact dock. Visibility rules:
- *  - nav appears once the hero has scrolled 70% away
+ *  - nav appears once the pinned hero has been scrolled through (the burgundy has covered it)
  *  - the bell appears after 60% of the hero; the pill after the hero,
  *    and hides whenever another call to action sits in the bottom of the screen
  *  - the contact menu closes on outside click, choosing an option, Esc or scrolling away
@@ -48,7 +48,11 @@ export function Chrome() {
       const max = document.documentElement.scrollHeight - h;
       if (progress.current) progress.current.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0})`;
       const hero = document.getElementById("top");
-      const P = hero ? Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / (hero.offsetHeight * 0.7))) : 1;
+      // Hero scroll progress: 0 at the top, 1 when the pinned hero has been scrolled through.
+      // It drives the burgundy spreading over the hero (CSS variable --hp) and the moment the nav takes over.
+      const range = hero ? Math.max(1, hero.offsetHeight - h) : 1;
+      const P = hero ? Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / range)) : 1;
+      if (hero) hero.style.setProperty("--hp", P.toFixed(4));
       const isPast = P >= 1;
       setPast(isPast);
       setDockOn(P > 0.6);
@@ -110,6 +114,7 @@ export function Chrome() {
     <>
       <nav className={`nav${past ? " is-on" : ""}`} aria-label="Main">
         <a href="#top" className="brand">
+          <img className="mono" src="/brand/lontier-monogram.svg" alt="" width={2076} height={1516} />
           <img className="wordmark" src="/brand/lontier-wordmark.svg" alt={site.name} width={878} height={207} />
         </a>
         <div className="links">
