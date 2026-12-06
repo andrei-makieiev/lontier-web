@@ -112,9 +112,10 @@ or Netlify.
     top left (hero and nav), and a footer with only the logo and the name. The hero shows the wordmark
     logo artwork (not typed text), the slogan, one house line and two buttons, on a Midnight Navy ground
     with a Deep Burgundy glow (both palette colours).
-  - Hero scroll animation: the hero is pinned for 85vh of scroll while the Deep Burgundy glow spreads over
-    the whole screen, the logo fades, and the sticky nav takes over. Driven by the CSS variable `--hp`
-    set in `components/Chrome.tsx`; styles are at the end of `app/globals.css`. Off for reduced-motion users.
+  - Hero scroll animation: the hero is one screen and is NOT pinned (client feedback, 6 Dec 2026: one swipe
+    must move the page). While it scrolls away, the Deep Burgundy glow spreads over it and the sticky nav
+    takes over once three quarters of it are gone. Driven by the CSS variable `--hp` set in
+    `components/Chrome.tsx`; styles are at the end of `app/globals.css`.
   - Picture frames (Assets slides): 01 offset double frame with corner marks on Miriam's portrait,
     02 arch with Warm Stone border on The House, 03 thin gold frame on the service panel photos.
     04 (detail rectangle) is not used.

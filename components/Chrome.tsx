@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 /**
  * Floating UI: top nav, scroll progress line, the "Enquire" pill and the
  * "Ring the bell" contact dock. Visibility rules:
- *  - nav appears once the pinned hero has been scrolled through (the burgundy has covered it)
+ *  - nav appears once three quarters of the hero have scrolled away (the burgundy has covered it by then)
  *  - the bell appears after 60% of the hero; the pill after the hero,
  *    and hides whenever another call to action sits in the bottom of the screen
  *  - the contact menu closes on outside click, choosing an option, Esc or scrolling away
@@ -48,9 +48,10 @@ export function Chrome() {
       const max = document.documentElement.scrollHeight - h;
       if (progress.current) progress.current.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0})`;
       const hero = document.getElementById("top");
-      // Hero scroll progress: 0 at the top, 1 when the pinned hero has been scrolled through.
+      // Hero scroll progress: 0 at the top, 1 when three quarters of the hero have scrolled away.
+      // The hero is NOT pinned (client feedback, 6 Dec 2026: one swipe must move the page).
       // It drives the burgundy spreading over the hero (CSS variable --hp) and the moment the nav takes over.
-      const range = hero ? Math.max(1, hero.offsetHeight - h) : 1;
+      const range = hero ? Math.max(1, hero.offsetHeight * 0.75) : 1;
       const P = hero ? Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / range)) : 1;
       if (hero) hero.style.setProperty("--hp", P.toFixed(4));
       const isPast = P >= 1;

@@ -775,8 +775,15 @@ footer .divider{display:block;width:min(78%,380px);height:auto;margin:clamp(40px
 .nav{transition:opacity .35s}
 @media (prefers-reduced-motion:reduce){#top{height:100vh;height:100svh;min-height:600px}.stage{position:relative}}
 
-  .heroName,
-  .heroCta {
-    opacity: 1 !important;
-  }
-
+/* Client feedback (6 Dec 2026): no pinning. The hero scrolls away with the first swipe, as before;
+   the burgundy still spreads over it while it leaves, and the nav takes over at the end. */
+#top{height:100vh;height:100svh;min-height:600px}
+.stage{position:relative;height:100%;min-height:0}
+.heroGround{background:
+  radial-gradient(calc(72% + var(--hp)*110%) calc(62% + var(--hp)*120%) at 50% 42%,
+    #4b1e23 0%,
+    rgba(75,30,35,calc(.72 + var(--hp)*.28)) calc(38% + var(--hp)*62%),
+    rgba(75,30,35,min(1, var(--hp)*1.5)) 100%),
+  #1c2430}
+.heroName{transform:translateY(-50%);opacity:1}
+.heroCta{transform:none;opacity:calc(1 - max(0, var(--hp) - .5)*2.2)}
